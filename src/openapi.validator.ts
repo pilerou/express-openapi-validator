@@ -96,6 +96,28 @@ export class OpenApiValidator {
     this.ajvOpts = new AjvOptions(this.options);
   }
 
+  installAjv(spec: Promise<Spec>): Promise<OpenAPIV3.Ajvs> {
+    return spec
+      .then((spec) => {
+        const apiDoc = spec.apiDoc;
+        const ajvOpts = this.ajvOpts.preprocessor;
+        const resOpts = this.options.validateResponses as ValidateRequestOpts;
+        const sp = new SchemaPreprocessor(
+          apiDoc,
+          ajvOpts,
+          resOpts,
+        ).preProcess();
+        return {
+          req : new middlewares.RequestValidator(apiDoc, this.ajvOpts.request).getAJV(),
+          res : new middlewares.ResponseValidator(
+            apiDoc,
+            this.ajvOpts.response,
+            this.options.validateResponses as ValidateResponseOpts,)
+            .getAJV(),
+        };
+      });
+  }
+
   installMiddleware(spec: Promise<Spec>): OpenApiRequestHandler[] {
     const middlewares: OpenApiRequestHandler[] = [];
     const pContext: Promise<MiddlewareContext> = spec

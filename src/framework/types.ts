@@ -5,6 +5,7 @@ import { Request, Response, NextFunction, RequestHandler } from 'express';
 import { RouteMetadata } from './openapi.spec.loader';
 import AjvDraft4 from 'ajv-draft-04';
 import Ajv2020 from 'ajv/dist/2020';
+import { Ajv } from 'ajv';
 export { OpenAPIFrameworkArgs };
 
 export type AjvInstance = AjvDraft4 | Ajv2020
@@ -230,6 +231,11 @@ export namespace OpenAPIV3 {
 
   interface InfoObjectV3_1 extends InfoObject {
     summary: string;
+  }
+
+  export interface Ajvs {
+    req?: Ajv,
+    res?: Ajv
   }
 
   export interface ContactObject {

@@ -319,4 +319,8 @@ export class ResponseValidator {
       mediaTypeParsed.subtype === 'json' || mediaTypeParsed.suffix === 'json'
     );
   }
+
+  public getAJV() : Ajv {
+    return this.ajvBody;
+  }
 }
